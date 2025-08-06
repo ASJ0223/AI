@@ -1,0 +1,487 @@
+
+
+
+
+
+
+
+
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>생성형 AI 자소서 작성 워크샵</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700&display=swap" rel="stylesheet">
+    <!-- Chosen Palette: Calm Harmony (Neutral Base, Blue Primary, Amber Accent) -->
+    <!-- Application Structure Plan: A single-page, vertical scrolling "interactive guide" format is chosen to enhance user engagement. The structure is now thematic with five distinct sections: 1. Mindset (principles), 2. 4-Step Workflow (interactive tabs with copyable prompts), 3. Corporate Talent Matching Storytelling, 4. Mock Interview Question Generation & Answer Practice, and 5. Maximizing Strengths with SWOT Analysis. The previous "Process Visualization" section has been removed to streamline the flow as requested. A sticky navigation bar facilitates easy movement between these logical sections. This refined structure focuses on direct, actionable insights and examples, providing a more user-friendly and task-oriented experience, especially for PC users. -->
+    <!-- Visualization & Content Choices: The core of the report is the 4-step process (Goal: Organize & Guide, Method: Tabbed interface with copyable code blocks, Interaction: Clicking tabs to switch content, clicking a button to copy prompts). The former "Level Up" section's content has been promoted to independent sections (Goal: Inform/Compare/Explore, Method: Direct presentation within cards, Interaction: Copyable prompts). This change directly addresses the user's preference for a more PC-friendly, "at-a-glance" view, similar to the "Mindset" section, by removing the toggle functionality and showing all content directly within distinct, well-defined sections. The Chart.js visualization has been removed as per the request to eliminate the '프로세스 요약' section. -->
+    <!-- CONFIRMATION: NO SVG graphics used. NO Mermaid JS used. -->
+    <style>
+        body {
+            font-family: 'Noto Sans KR', sans-serif;
+            background-color: #f8fafc; /* slate-50 */
+            color: #1e293b; /* slate-800 */
+        }
+        .chart-container {
+            position: relative;
+            width: 100%;
+            max-width: 800px;
+            margin-left: auto;
+            margin-right: auto;
+            height: 350px;
+        }
+        @media (min-width: 768px) {
+            .chart-container {
+                height: 400px;
+            }
+        }
+        .nav-link.active {
+            color: #2563eb; /* blue-600 */
+            font-weight: 700;
+        }
+        .tab-btn.active {
+            border-color: #2563eb; /* blue-600 */
+            background-color: #dbeafe; /* blue-100 */
+            color: #1e40af; /* blue-800 */
+        }
+        .prompt-block {
+            background-color: #1e293b; /* slate-800 */
+            color: #e2e8f0; /* slate-200 */
+            border-radius: 0.5rem;
+            padding: 1rem;
+            position: relative;
+            margin-bottom: 1.5rem; /* Space between prompt blocks */
+        }
+        .prompt-block pre {
+            white-space: pre-wrap; /* Ensure text wraps */
+        }
+        .prompt-label {
+            color: #fcd34d; /* amber-300 */
+            font-weight: 500;
+            margin-bottom: 0.5rem;
+            display: block;
+        }
+    </style>
+</head>
+<body class="bg-slate-50">
+
+    <header id="header" class="bg-white/80 backdrop-blur-sm sticky top-0 z-50 shadow-sm">
+        <nav class="container mx-auto px-6 py-3 flex justify-between items-center">
+            <h1 class="text-xl md:text-2xl font-bold text-blue-700">AI 자소서 워크샵</h1>
+            <div class="hidden md:flex space-x-4 lg:space-x-8">
+                <a href="#mindset" class="nav-link text-slate-600 hover:text-blue-600 transition-colors">마인드셋</a>
+                <a href="#workflow" class="nav-link text-slate-600 hover:text-blue-600 transition-colors">4단계 워크플로우</a>
+                <a href="#talent-storytelling" class="nav-link text-slate-600 hover:text-blue-600 transition-colors">기업 인재상</a>
+                <a href="#mock-interview" class="nav-link text-slate-600 hover:text-blue-600 transition-colors">모의 면접</a>
+                <a href="#swot-analysis" class="nav-link text-slate-600 hover:text-blue-600 transition-colors">SWOT 분석</a>
+            </div>
+        </nav>
+    </header>
+
+    <main class="container mx-auto px-6 py-8 md:py-16">
+
+        <section class="text-center mb-16 md:mb-24">
+            <h2 class="text-4xl md:text-5xl font-bold text-slate-900 mb-4">생성형 AI, 자기소개서 작성의 <span class="text-blue-600">게임 체인저</span></h2>
+            <p class="text-lg md:text-xl text-slate-600 max-w-3xl mx-auto">AI를 단순 보조 도구가 아닌, 나의 강점을 극대화하는 전략적 파트너로 활용하여 합격률을 높이는 실전 비법을 배워보세요.</p>
+        </section>
+
+        <section id="mindset" class="mb-16 md:mb-24 scroll-mt-20">
+            <div class="text-center mb-12">
+                <h3 class="text-3xl font-bold text-slate-900">🚀 합격을 위한 AI 활용 마인드셋</h3>
+                <p class="mt-2 text-slate-600">성공적인 AI 활용은 올바른 이해에서 시작됩니다. AI를 현명한 파트너로 만들기 위한 핵심 원칙을 확인하세요.</p>
+            </div>
+            <div class="grid md:grid-cols-2 gap-8">
+                <div class="bg-white p-6 rounded-lg shadow-md">
+                    <h4 class="text-xl font-bold mb-4 text-slate-800">AI 활용의 오해와 진실</h4>
+                    <ul class="space-y-4">
+                        <li class="flex items-start">
+                            <span class="text-red-500 font-bold mr-3 text-2xl">✕</span>
+                            <div><strong class="text-red-600">오해:</strong> AI가 모든 것을 알아서 써준다.</div>
+                        </li>
+                        <li class="flex items-start">
+                            <span class="text-green-500 font-bold mr-3 text-2xl">✔</span>
+                             <div><strong class="text-green-600">진실:</strong> AI는 나의 경험과 정보를 바탕으로 글을 다듬는 '도구'입니다. '나'의 이야기가 중심이 되어야 합니다.</div>
+                        </li>
+                        <li class="flex items-start">
+                            <span class="text-red-500 font-bold mr-3 text-2xl">✕</span>
+                             <div><strong class="text-red-600">오해:</strong> AI를 쓰면 개성 없는 비슷한 글이 된다.</div>
+                        </li>
+                         <li class="flex items-start">
+                            <span class="text-green-500 font-bold mr-3 text-2xl">✔</span>
+                            <div><strong class="text-green-600">진실:</strong> 구체적이고 창의적인 '프롬프트'가 나만의 차별점을 만듭니다. 질문의 퀄리티가 결과의 퀄리티를 결정합니다.</div>
+                        </li>
+                    </ul>
+                </div>
+                <div class="bg-white p-6 rounded-lg shadow-md">
+                    <h4 class="text-xl font-bold mb-4 text-slate-800">AI 활용 4대 핵심 원칙</h4>
+                     <ul class="space-y-4">
+                        <li class="flex items-start">
+                            <span class="text-blue-500 font-bold mr-3">1.</span>
+                            <div><strong class="text-blue-700">주도권은 나에게:</strong> AI는 나의 '뇌'가 아닌 '손'과 '눈'입니다. 나의 생각과 경험이 항상 우선입니다.</div>
+                        </li>
+                         <li class="flex items-start">
+                            <span class="text-blue-500 font-bold mr-3">2.</span>
+                            <div><strong class="text-blue-700">구체적인 정보 제공:</strong> "쓰레기를 넣으면 쓰레기가 나온다" (Garbage In, Garbage Out). 구체적이고 풍부한 재료를 제공해야 좋은 결과물을 얻습니다.</div>
+                        </li>
+                        <li class="flex items-start">
+                            <span class="text-blue-500 font-bold mr-3">3.</span>
+                            <div><strong class="text-blue-700">반복과 대화:</strong> 한 번에 완벽을 기대하지 마세요. AI와 대화하듯 질문을 다듬고 결과를 발전시키는 과정이 필수입니다.</div>
+                        </li>
+                        <li class="flex items-start">
+                            <span class="text-blue-500 font-bold mr-3">4.</span>
+                            <div><strong class="text-blue-700">윤리적 활용과 검증:</strong> AI의 결과물은 반드시 사실 관계를 확인하고, 표절에 유의하며 자신의 목소리로 최종 수정해야 합니다.</div>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+        </section>
+
+        <section id="workflow" class="mb-16 md:mb-24 scroll-mt-20">
+            <div class="text-center mb-12">
+                <h3 class="text-3xl font-bold text-slate-900">✍️ 4단계 AI 자소서 워크플로우</h3>
+                <p class="mt-2 text-slate-600">체계적인 4단계 프로세스를 따라 아이디어 발상부터 최종 제출까지, AI를 200% 활용하는 방법을 마스터하세요.</p>
+            </div>
+            
+            <div class="bg-white p-4 sm:p-8 rounded-xl shadow-lg">
+                <div id="tabs-container" class="flex flex-wrap justify-center border-b border-slate-200 mb-6 -mx-4">
+                    <button data-tab="1" class="tab-btn flex-grow text-center px-4 py-3 border-b-2 border-transparent font-medium text-slate-600 hover:bg-slate-100 transition-all active">1단계: 아이디어 & 키워드</button>
+                    <button data-tab="2" class="tab-btn flex-grow text-center px-4 py-3 border-b-2 border-transparent font-medium text-slate-600 hover:bg-slate-100 transition-all">2단계: 초안 생성</button>
+                    <button data-tab="3" class="tab-btn flex-grow text-center px-4 py-3 border-b-2 border-transparent font-medium text-slate-600 hover:bg-slate-100 transition-all">3단계: 디테일 강화</button>
+                    <button data-tab="4" class="tab-btn flex-grow text-center px-4 py-3 border-b-2 border-transparent font-medium text-slate-600 hover:bg-slate-100 transition-all">4단계: 최종 점검</button>
+                </div>
+                
+                <div id="tab-panels">
+                    <div id="tab-panel-1" class="tab-panel">
+                        <h4 class="text-2xl font-bold text-slate-800 mb-2">1단계: 아이디어 발상 및 핵심 키워드 도출</h4>
+                        <p class="text-slate-600 mb-6">막연한 경험을 자소서에 필요한 역량과 키워드로 구체화하여 글의 방향을 설정합니다. 나의 어떤 경험을, 어떤 관점에서 어필할지 명확히 하는 과정입니다.</p>
+                        <div class="prompt-block">
+                            <span class="prompt-label">프롬프트 예시:</span>
+                            <button class="copy-btn absolute top-3 right-3 bg-slate-600 hover:bg-slate-500 text-white text-sm py-1 px-3 rounded-md transition-all">Copy</button>
+                            <pre><code class="language-text">저는 [프로젝트명] 프로젝트에 참여했습니다.
+주요 역할은 [나의 역할]이었고, [어떤 문제]를 해결하기 위해 [구체적인 행동]을 했습니다.
+그 결과 [수치화된 성과/구체적 결과]를 얻었습니다.
+이 경험을 [지원 직무]와 연관시켜 자기소개서에 녹여내고 싶습니다.
+이 경험을 바탕으로 제가 어필할 수 있는 저의 역량과 핵심 키워드를 5가지 이상 제안해주세요.
+각 키워드에 대한 간단한 설명과 함께요.</code></pre>
+                        </div>
+                        <div class="prompt-block">
+                            <span class="prompt-label">예시:</span>
+                            <button class="copy-btn absolute top-3 right-3 bg-slate-600 hover:bg-slate-500 text-white text-sm py-1 px-3 rounded-md transition-all">Copy</button>
+                            <pre><code class="language-text">프롬프트: 저는 '글로벌 마케팅 전략 수립' 프로젝트에 참여했습니다.
+주요 역할은 '데이터 분석 및 시장 조사'였고, 'MZ세대 해외 시장 진출 전략 부재' 문제를 해결하기 위해 '총 10개국의 소셜 미디어 트렌드를 분석하고 2,000명의 소비자 설문조사를 진행'했습니다.
+그 결과 '신규 시장 진출 전략 수립에 기여하여 프로젝트 성공적인 완료'를 얻었습니다.
+이 경험을 '마케터' 직무와 연관시켜 자기소개서에 녹여내고 싶습니다.
+이 경험을 바탕으로 제가 어필할 수 있는 저의 역량과 핵심 키워드를 5가지 이상 제안해주세요.
+각 키워드에 대한 간단한 설명과 함께요.</code></pre>
+                        </div>
+                        <div class="prompt-block bg-slate-700">
+                            <span class="prompt-label text-amber-300">실제 작성 사례 (AI 답변 예시):</span>
+                            <button class="copy-btn absolute top-3 right-3 bg-slate-600 hover:bg-slate-500 text-white text-sm py-1 px-3 rounded-md transition-all">Copy</button>
+                            <pre><code class="language-text">제안 역량 및 키워드:
+1.  **데이터 분석력**: 대규모 소셜 미디어 트렌드 및 설문조사 데이터를 체계적으로 수집하고 분석하여 유의미한 인사이트를 도출하는 능력.
+2.  **시장 이해도**: MZ세대 특성과 10개국 해외 시장의 문화적, 경제적 특성을 파악하고 이를 전략에 반영하는 능력.
+3.  **문제 해결 능력**: MZ세대 해외 시장 진출 전략 부재라는 문제를 인식하고, 주도적으로 해결 방안을 모색하며 구체적인 액션을 실행하는 능력.
+4.  **전략 기획**: 분석된 데이터를 바탕으로 실현 가능한 글로벌 마케팅 전략을 수립하고, 이를 통해 실제 프로젝트 성공에 기여하는 능력.
+5.  **글로벌 역량**: 다양한 국가의 문화와 시장을 이해하고, 해외 팀원 또는 파트너와 협력할 수 있는 글로벌 비즈니스 마인드.</code></pre>
+                        </div>
+                    </div>
+                    <div id="tab-panel-2" class="tab-panel hidden">
+                        <h4 class="text-2xl font-bold text-slate-800 mb-2">2단계: 문항 분석 및 맞춤형 초안 생성</h4>
+                        <p class="text-slate-600 mb-6">문항의 의도를 정확히 파악하고, 1단계에서 도출한 키워드와 경험을 바탕으로 구조화된 초안을 작성합니다. STAR 기법을 활용하면 논리적인 글을 구성하는 데 도움이 됩니다.</p>
+                        <div class="prompt-block">
+                            <span class="prompt-label">프롬프트 예시:</span>
+                            <button class="copy-btn absolute top-3 right-3 bg-slate-600 hover:bg-slate-500 text-white text-sm py-1 px-3 rounded-md transition-all">Copy</button>
+                            <pre><code class="language-text">다음 자기소개서 문항에 맞춰, 위에서 도출된 저의 핵심 키워드 '[키워드1], [키워드2]'와 관련된 경험을 바탕으로 초안을 작성해주세요.
+문항: "[자기소개서 문항 내용]".
+글자 수는 [OOO]자로 작성하고, 전문적이고 간결한 문체로 작성해주세요.
+이때, STAR 기법(상황-Situation, 과제-Task, 행동-Action, 결과-Result)을 명확하게 적용하여 작성해주세요.</code></pre>
+                        </div>
+                        <div class="prompt-block">
+                            <span class="prompt-label">예시:</span>
+                            <button class="copy-btn absolute top-3 right-3 bg-slate-600 hover:bg-slate-500 text-white text-sm py-1 px-3 rounded-md transition-all">Copy</button>
+                            <pre><code class="language-text">프롬프트: 다음 자기소개서 문항에 맞춰, 위에서 도출된 저의 핵심 키워드 '데이터 분석력', '문제 해결 능력'과 관련된 경험을 바탕으로 초안을 작성해주세요.
+'새로운 것을 접목하거나 남다른 아이디어를 통해 성공적으로 수행한 경험이 있다면 구체적으로 작성해 주십시오.'
+글자 수는 700자로 작성하고, 전문적이고 간결한 문체로 작성해주세요.
+이때, STAR 기법(상황, 과제, 행동, 결과)을 명확하게 적용하여 작성해주세요.</code></pre>
+                        </div>
+                        <div class="prompt-block bg-slate-700">
+                            <span class="prompt-label text-amber-300">실제 작성 사례 (AI 답변 예시):</span>
+                            <button class="copy-btn absolute top-3 right-3 bg-slate-600 hover:bg-slate-500 text-white text-sm py-1 px-3 rounded-md transition-all">Copy</button>
+                            <pre><code class="language-text">**새로운 데이터 분석 기법을 접목하여 MZ세대 해외 진출 전략 부재 문제 해결** (400자)
+
+**S (상황):** 20XX년, '글로벌 마케팅 전략 수립' 프로젝트에 참여했을 때, 팀은 MZ세대 해외 시장 진출 전략 부재로 난항을 겪고 있었습니다. 기존의 일반적인 시장 조사 방식으로는 급변하는 MZ세대의 트렌드를 포착하기 어려웠습니다.
+
+**T (과제):** 저는 '데이터 분석 및 시장 조사' 역할을 맡아, 이 문제를 해결하고 실제적인 시장 진출 전략을 도출해야 했습니다. 단순히 데이터를 수집하는 것을 넘어, MZ세대의 행동 패턴과 문화적 특성을 심층적으로 이해할 수 있는 새로운 접근법이 필요했습니다.
+
+**A (행동):** 저는 기존의 설문조사 방식에 더해 '소셜 미디어 빅데이터 분석'이라는 새로운 아이디어를 제안했습니다. Python 기반의 텍스트 마이닝 도구를 활용하여 총 10개국의 주요 소셜 미디어 플랫폼에서 MZ세대 관련 키워드를 추출하고, 트렌드 변화를 시각화했습니다. 더불어 2,000명의 잠재 고객 대상 심층 설문조사를 병행하여 정량적, 정성적 데이터를 통합 분석했습니다.
+
+**R (결과):** 이러한 새로운 데이터 접근법을 통해 MZ세대가 특정 해외 시장에서 선호하는 콘텐츠 유형, 구매 동기, 브랜드 인식 등 핵심 인사이트를 도출할 수 있었습니다. 이는 팀의 전략 수립 방향을 명확히 제시하였고, 최종적으로 **'동남아시아 K-콘텐츠 연계 마케팅 전략' 수립에 결정적으로 기여하여 프로젝트를 성공적으로 완료**하는 데 이바지했습니다. 이 경험을 통해 저는 데이터 기반의 혁신적인 문제 해결 역량을 길렀습니다.</code></pre>
+                        </div>
+                    </div>
+                    <div id="tab-panel-3" class="tab-panel hidden">
+                        <h4 class="text-2xl font-bold text-slate-800 mb-2">3단계: 디테일 보강 및 표현력 강화</h4>
+                        <p class="text-slate-600 mb-6">생성된 초안은 뼈대입니다. 여기에 구체적인 수치, 사례, 감정 등을 추가하여 생동감을 불어넣고, 문장을 다듬어 설득력을 높이는 과정입니다.</p>
+                        <div class="prompt-block">
+                            <span class="prompt-label">프롬프트 예시 (수치/사례 추가):</span>
+                            <button class="copy-btn absolute top-3 right-3 bg-slate-600 hover:bg-slate-500 text-white text-sm py-1 px-3 rounded-md transition-all">Copy</button>
+                            <pre><code class="language-text">프롬프트: 위 초안에서 '[어떤 부분/문장]'을 좀 더 구체적인 수치나 사례를 들어 보강하고 싶습니다.
+제가 제시할 수 있는 추가 정보는 '[추가 정보 - 예: 매출 15% 상승, 고객 만족도 90% 달성, 5인 팀 리드 등]'입니다.
+이 정보를 반영하여 해당 부분을 재작성해주세요.</code></pre>
+                        </div>
+                        <div class="prompt-block">
+                            <span class="prompt-label">프롬프트 예시 (문장 다듬기/어조 조정):</span>
+                            <button class="copy-btn absolute top-3 right-3 bg-slate-600 hover:bg-slate-500 text-white text-sm py-1 px-3 rounded-md transition-all">Copy</button>
+                            <pre><code class="language-text">프rompt: 위 문장 '[특정 문장]'을 더 간결하고 설득력 있게 바꿔주세요.
+(예시) '저는 그 상황에서 정말 열심히 노력했습니다.' ➡️ '저는 위기 상황에서 주도적으로 솔루션을 탐색하며 문제를 해결하는 데 집중했습니다.'
+
+프롬프트: 현재 작성된 자기소개서 초안의 전반적인 어조를 '도전적이고 적극적인', 또는 '분석적이고 논리적인' 느낌을 강조하는 문체로 다듬어주세요.</code></pre>
+                        </div>
+                        <div class="prompt-block bg-slate-700">
+                            <span class="prompt-label text-amber-300">실제 작성 사례 (AI 답변 예시 - 디테일 보강):</span>
+                            <button class="copy-btn absolute top-3 right-3 bg-slate-600 hover:bg-slate-500 text-white text-sm py-1 px-3 rounded-md transition-all">Copy</button>
+                            <pre><code class="language-text">**[초안 원문]**
+"저는 소셜 미디어 빅데이터 분석과 설문조사를 병행했습니다. 이를 통해 MZ세대가 특정 해외 시장에서 선호하는 콘텐츠 유형, 구매 동기 등 핵심 인사이트를 도출할 수 있었습니다. 이는 팀의 전략 수립 방향을 제시하였고, 최종적으로 '동남아시아 K-콘텐츠 연계 마케팅 전략' 수립에 결정적으로 기여했습니다."
+
+**[AI 제안 후 수정된 내용 - 수치 및 표현 강화]**
+"저는 기존의 정량적 설문조사(2,000명) 한계를 넘어, Python 기반 텍스트 마이닝을 활용한 '소셜 미디어 빅데이터 분석'을 과감히 시도했습니다. 10개국 MZ세대의 소셜 미디어 트렌드 50만 건을 분석하여 선호 콘텐츠 유형과 구매 동기를 **정확히 짚어냈습니다.** 이 심층적인 데이터 기반 인사이트는 팀의 전략 수립 방향을 **혁신적으로 전환시켰고,** 최종적으로 **15% 시장 점유율 확대를 목표로 한** '동남아시아 K-콘텐츠 연계 마케팅 전략' 수립에 **결정적인 초석**이 되었습니다."</code></pre>
+                        </div>
+                    </div>
+                     <div id="tab-panel-4" class="tab-panel hidden">
+                        <h4 class="text-2xl font-bold text-slate-800 mb-2">4단계: 교정 및 최종 점검</h4>
+                        <p class="text-slate-600 mb-6">완성된 글의 문법, 오탈자, 논리적 흐름을 검토합니다. 더 나아가 지원하는 회사와 직무에 적합한지 최종적으로 평가하고 수정하여 완벽한 마무리합니다.</p>
+                        <div class="prompt-block">
+                            <span class="prompt-label">프롬프트 예시 (문법/어색한 표현 교정):</span>
+                            <button class="copy-btn absolute top-3 right-3 bg-slate-600 hover:bg-slate-500 text-white text-sm py-1 px-3 rounded-md transition-all">Copy</button>
+                            <pre><code class="language-text">프롬프트: 아래 자기소개서 내용에서 문법적 오류나 어색하거나 비문인 표현을 찾아 자연스럽게 수정해주세요.
+오탈자도 함께 확인해 주세요.
+[자기소개서 전체 내용]</code></pre>
+                        </div>
+                        <div class="prompt-block">
+                            <span class="prompt-label">프롬프트 예시 (직무 적합성 검토):</span>
+                            <button class="copy-btn absolute top-3 right-3 bg-slate-600 hover:bg-slate-500 text-white text-sm py-1 px-3 rounded-md transition-all">Copy</button>
+                            <pre><code class="language-text">프롬프트: 아래 자기소개서 내용이 [지원하는 회사명]의 [지원하는 직무명]에 얼마나 적합한지 평가하고,
+부족한 점과 개선 방안을 구체적으로 제안해주세요.
+특히 [회사명]의 인재상 '[인재상 내용]'과 잘 부합하는지 여부도 함께 판단해주세요.
+[자기소개서 전체 내용]</code></pre>
+                        </div>
+                        <div class="prompt-block bg-slate-700">
+                            <span class="prompt-label text-amber-300">실제 작성 사례 (AI 답변 예시 - 교정 및 직무 적합성 검토):</span>
+                            <button class="copy-btn absolute top-3 right-3 bg-slate-600 hover:bg-slate-500 text-white text-sm py-1 px-3 rounded-md transition-all">Copy</button>
+                            <pre><code class="language-text">**자기소개서 내용 (위 3단계 예시 포함):**
+"저는 '글로벌 마케팅 전략 수립' 프로젝트에 참여했습니다.
+주요 역할은 '데이터 분석 및 시장 조사'였고, 'MZ세대 해외 시장 진출 전략 부재' 문제를 해결하기 위해 기존의 정량적 설문조사(2,000명) 한계를 넘어, Python 기반 텍스트 마이닝을 활용한 '소셜 미디어 빅데이터 분석'을 과감히 시도했습니다. 10개국 MZ세대의 소셜 미디어 트렌드 50만 건을 분석하여 선호 콘텐츠 유형과 구매 동기를 정확히 짚어냈습니다. 이 심층적인 데이터 기반 인사이트는 팀의 전략 수립 방향을 혁신적으로 전환시켰고, 최종적으로 15% 시장 점유율 확대를 목표로 한 '동남아시아 K-콘텐츠 연계 마케팅 전략' 수립에 결정적인 초석이 되었습니다. 이 경험을 통해 저는 데이터 기반의 혁신적인 문제 해결 역량을 길렀습니다."
+
+**AI 검토 결과 및 제안:**
+
+**1. 문법 및 표현 개선:**
+* **"혁신적으로 전환시켰고"**: 좀 더 간결하게 "혁신적으로 전환시켰으며" 또는 "혁신적 전환을 이끌었고"로 수정 가능.
+* **"결정적인 초석이 되었습니다."**: 문맥상 자연스럽지만, "결정적으로 기여했습니다." 또는 "중요한 기반이 되었습니다." 등으로 다양하게 표현 가능. (개인의 어투 선택)
+
+**2. 직무 적합성 평가 (마케터 직무, 삼성전자 인재상 '창의적 인재, 학습과 성장에 열정적인 인재, 책임감과 신뢰를 바탕으로 협업하는 인재' 기준):**
+* **강점**:
+    * **창의성**: '소셜 미디어 빅데이터 분석'이라는 새로운 아이디어 제안 및 실행에서 창의성이 돋보입니다.
+    * **문제 해결 능력**: 전략 부재 문제를 인식하고 데이터 기반의 해결책을 제시한 점이 명확히 드러납니다.
+    * **데이터 분석력**: Python 기반 텍스트 마이닝 활용 및 대규모 데이터 분석 경험은 마케터에게 필수적인 역량으로 잘 어필됩니다.
+    * **학습과 성장**: 새로운 분석 기법을 습득하고 적용한 과정에서 학습에 대한 열정을 간접적으로 보여줍니다.
+* **개선 방안**:
+    * **협업 강조**: 팀 프로젝트 내에서 자신의 역할과 기여도를 좀 더 구체적으로 언급하여 '책임감과 신뢰를 바탕으로 협업하는 인재'라는 인재상에 부합함을 강조할 수 있습니다. 예를 들어, "팀원들과 데이터를 공유하고 인사이트를 함께 도출하며 시너지를 창출했다"와 같은 내용을 추가할 수 있습니다.
+    * **성과 수치 구체화**: '15% 시장 점유율 확대 목표'는 좋습니다. 만약 이 전략이 실제 매출 증대나 사용자 수 증가 등 더 구체적인 성과로 이어졌다면 해당 수치를 추가하여 임팩트를 높일 수 있습니다. (예: "이 전략은 실제 출시 후 3개월 만에 월 사용자 20% 증가를 달성했습니다.")
+    * **직무 연관성 심화**: 마케터로서 단순히 전략 수립을 넘어, 이 전략이 실제 마케팅 캠페인에 어떻게 적용되었고 어떤 효과를 기대하는지 등 더 깊은 직무 연관성을 설명하는 문장을 추가하면 좋습니다.</code></pre>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="talent-storytelling" class="mb-16 md:mb-24 scroll-mt-20">
+            <div class="text-center mb-12">
+                <h3 class="text-3xl font-bold text-slate-900">✨ 기업 인재상 맞춤 스토리텔링</h3>
+                <p class="mt-2 text-slate-600">나의 경험을 기업의 인재상과 연결하여 '우리 회사에 딱 맞는 인재'라는 인상을 심어줍니다.</p>
+            </div>
+            <div class="bg-white p-6 rounded-lg shadow-md">
+                <p class="text-sm text-slate-500 mb-4"><strong>프롬프트 팁:</strong> "회사의 인재상/핵심가치와 저의 경험 키워드를 어떻게 연결하여 스토리텔링 할 수 있을까요?"</p>
+                <div class="prompt-block bg-slate-700 p-3 rounded-md text-sm text-slate-200 mb-4">
+                    <span class="prompt-label text-amber-300">예시 프롬프트:</span>
+                    <button class="copy-btn absolute top-3 right-3 bg-slate-600 hover:bg-slate-500 text-white text-xs py-0.5 px-2 rounded-md transition-all">Copy</button>
+                    <pre><code class="language-text">저는 삼성전자의 SW 개발 직무에 지원하려고 합니다.
+이 회사의 인재상이 '창의적 인재, 학습과 성장에 열정적인 인재, 책임감과 신뢰를 바탕으로 협업하는 인재'라고 알고 있습니다.
+저의 경험 키워드 '새로운 기술 학습 능력', '팀 프로젝트 리더 경험'들을 이 인재상과 어떻게 연결하여 자기소개서에 녹여낼 수 있을까요?
+구체적인 스토리텔링 아이디어를 3가지 제안해주세요.</code></pre>
+                </div>
+                <div class="prompt-block bg-slate-700 p-3 rounded-md text-sm text-slate-200">
+                    <span class="prompt-label text-amber-300">실제 작성 사례 (AI 답변 예시):</span>
+                    <button class="copy-btn absolute top-3 right-3 bg-slate-600 hover:bg-slate-500 text-white text-sm py-1 px-3 rounded-md transition-all">Copy</button>
+                    <pre><code class="language-text">1.  **창의성 & 새로운 기술 학습 능력**: "미지의 기술인 [새로운 AI 모델]을 독학하여 [기존 문제점]에 대한 비표준 솔루션을 개발, [프로젝트 효율 20% 증대]를 달성했습니다. 이는 주어진 틀에 갇히지 않고 끊임없이 새로운 해결책을 모색하는 저의 창의적 문제 해결 역량을 보여줍니다."
+2.  **학습과 성장 & 새로운 기술 학습 능력**: "[클라우드 기술] 학습 커뮤니티에 주도적으로 참여하여 최신 트렌드를 습득하고, 이를 통해 [팀 프로젝트명]의 [핵심 기능] 개발에 기여하며 기술적 한계를 돌파하는 열정을 증명했습니다."
+3.  **책임감과 신뢰 & 팀 프로젝트 리더 경험**: "팀 프로젝트 리더로서 [팀원 간 갈등 상황] 발생 시, 주 2회 솔직한 소통 세션을 마련하고 명확한 역할 분담을 통해 팀의 결속력을 다졌습니다. 그 결과, 초기 지연을 극복하고 [프로젝트 목표]를 예정보다 1주일 빠르게 달성하며 책임감과 신뢰를 기반한 협업의 중요성을 체감했습니다."</code></pre>
+                </div>
+            </div>
+        </section>
+
+        <section id="mock-interview" class="mb-16 md:mb-24 scroll-mt-20">
+            <div class="text-center mb-12">
+                <h3 class="text-3xl font-bold text-slate-900">✨ 모의 면접 질문 생성 & 답변 연습</h3>
+                <p class="mt-2 text-slate-600">작성한 자소서를 기반으로 예상 면접 질문과 답변 초안을 만들어 실전에 완벽하게 대비합니다.</p>
+            </div>
+            <div class="bg-white p-6 rounded-lg shadow-md">
+                <p class="text-sm text-slate-500 mb-4"><strong>프롬프트 팁:</strong> "제 자소서를 바탕으로 예상 면접 질문 5가지와 모범 답변 초안을 만들어주세요."</p>
+                <div class="prompt-block bg-slate-700 mt-4 p-3 rounded-md text-sm text-slate-200 mb-4">
+                    <span class="prompt-label text-amber-300">예시 프롬프트:</span>
+                    <button class="copy-btn absolute top-3 right-3 bg-slate-600 hover:bg-slate-500 text-white text-xs py-0.5 px-2 rounded-md transition-all">Copy</button>
+                    <pre><code class="language-text">프롬프트: 아래 자기소개서 내용을 바탕으로, 면접관이 할 수 있는 예상 질문 5가지와 각 질문에 대한 모범 답변 초안을 작성해주세요.
+이때, 각 답변은 제가 [지원 직무]에 적합하다는 점을 강조하도록 해주세요.
+[자기소개서 전체 내용]</code></pre>
+                </div>
+                <div class="prompt-block bg-slate-700 p-3 rounded-md text-sm text-slate-200">
+                    <span class="prompt-label text-amber-300">실제 작성 사례 (AI 답변 예시):</span>
+                    <button class="copy-btn absolute top-3 right-3 bg-slate-600 hover:bg-slate-500 text-white text-sm py-1 px-3 rounded-md transition-all">Copy</button>
+                    <pre><code class="language-text">**[자기소개서 내용 (2단계 초안 예시 활용):]**
+"새로운 데이터 분석 기법을 접목하여 MZ세대 해외 진출 전략 부재 문제 해결 (400자)
+S (상황): 20XX년, '글로벌 마케팅 전략 수립' 프로젝트에 참여했을 때, 팀은 MZ세대 해외 시장 진출 전략 부재로 난항을 겪고 있었습니다. 기존의 일반적인 시장 조사 방식으로는 급변하는 MZ세대의 트렌드를 포착하기 어려웠습니다.
+T (과제): 저는 '데이터 분석 및 시장 조사' 역할을 맡아, 이 문제를 해결하고 실제적인 시장 진출 전략을 도출해야 했습니다. 단순히 데이터를 수집하는 것을 넘어, MZ세대의 행동 패턴과 문화적 특성을 심층적으로 이해할 수 있는 새로운 접근법이 필요했습니다.
+A (행동): 저는 기존의 설문조사 방식에 더해 '소셜 미디어 빅데이터 분석'이라는 새로운 아이디어를 제안했습니다. Python 기반의 텍스트 마이닝 도구를 활용하여 총 10개국의 주요 소셜 미디어 플랫폼에서 MZ세대 관련 키워드를 추출하고, 트렌드 변화를 시각화했습니다. 더불어 2,000명의 잠재 고객 대상 심층 설문조사를 병행하여 정량적, 정성적 데이터를 통합 분석했습니다.
+R (결과): 이러한 새로운 데이터 접근법을 통해 MZ세대가 특정 해외 시장에서 선호하는 콘텐츠 유형, 구매 동기, 브랜드 인식 등 핵심 인사이트를 도출할 수 있었습니다. 이는 팀의 전략 수립 방향을 명확히 제시하였고, 최종적으로 **'동남아시아 K-콘텐츠 연계 마케팅 전략' 수립에 결정적으로 기여하여 프로젝트를 성공적으로 완료**하는 데 이바지했습니다. 이 경험을 통해 저는 데이터 기반의 혁신적인 문제 해결 역량을 길렀습니다."
+
+**AI 제안 면접 질문 및 답변 초안 (마케터 직무):**
+
+**1. Q: 자기소개서에서 언급하신 '소셜 미디어 빅데이터 분석'을 제안하게 된 구체적인 계기와 기존 방식의 한계는 무엇이었나요?**
+   **A:** 기존 시장 조사가 정형화된 설문에만 의존하여 MZ세대의 빠르게 변하는 비정형적 트렌드를 포착하기 어렵다는 한계를 느꼈습니다. 이에 MZ세대의 실제 활동 데이터인 소셜 미디어 빅데이터에서 실시간 인사이트를 얻고자 새로운 분석법을 제안했습니다. 마케터로서 고객의 진정한 목소리를 듣기 위한 저의 주도적 태도와 분석적 사고를 보여주고 싶었습니다.
+
+**2. Q: 10개국 소셜 미디어 트렌드 50만 건 분석은 방대한 작업이었을 텐데, 어떤 방식으로 데이터를 처리하고 핵심 인사이트를 도출했는지 궁금합니다.**
+   **A:** Python 기반의 NLTK 라이브러리를 활용하여 텍스트 마이닝을 수행하고, 감성 분석 및 키워드 네트워크 분석을 통해 흩어진 데이터 속에서 MZ세대의 문화적 선호도와 구매 행동 패턴을 구조화했습니다. 단순히 데이터를 처리하는 것을 넘어, 마케터의 관점에서 실제 전략에 활용될 수 있는 유의미한 인사이트를 추출하는 데 집중했습니다.
+
+**3. Q: '동남아시아 K-콘텐츠 연계 마케팅 전략' 수립에 기여하셨다고 했는데, 이 전략의 핵심 내용은 무엇이었으며, 실제 어떤 성과를 기대할 수 있었습니까?**
+   **A:** 핵심은 동남아시아 MZ세대가 K-콘텐츠에 높은 친밀도를 보이는 점을 활용하여, 특정 상품과 K-POP 아티스트/드라마를 연계한 바이럴 마케팅 캠페인을 기획하는 것이었습니다. 이 전략은 초기 목표 시장 점유율 15% 확대를 목표로 했으며, 마케터로서 실질적인 비즈니스 성과를 창출하려는 저의 목표 지향적 태도를 보여줍니다.
+
+**4. Q: 마케터로서 새로운 데이터 분석 기법을 학습하고 적용하는 과정에서 가장 어려웠던 점과 이를 어떻게 극복했는지 말씀해 주십시오.**
+   **A:** 가장 어려웠던 점은 비정형 데이터의 노이즈 제거와 적합한 분석 모델을 찾는 것이었습니다. 하지만 관련 서적 탐독과 온라인 강의 수강, 그리고 전문가 멘토링을 통해 이 문제를 극복했습니다. 이는 마케터로서 끊임없이 배우고 성장하며 새로운 도전에 기꺼이 임하는 저의 자세를 반영합니다.
+
+**5. Q: 이 경험을 통해 마케터 직무에 필요한 어떤 역량을 가장 크게 길렀다고 생각하시며, 우리 회사에 어떻게 기여할 수 있을까요?**
+   **A:** 이 경험을 통해 '데이터 기반 문제 해결 능력'과 '혁신적 사고'를 가장 크게 길렀습니다. 귀사의 마케터로서 저는 이러한 역량을 활용하여 빠르게 변화하는 시장 트렌드를 정확히 읽고, 데이터에 기반한 창의적인 마케팅 전략을 수립하여 시장 리더십을 강화하는 데 기여하고 싶습니다.</code></pre>
+                </div>
+            </div>
+        </section>
+
+        <section id="swot-analysis" class="mb-16 md:mb-24 scroll-mt-20">
+            <div class="text-center mb-12">
+                <h3 class="text-3xl font-bold text-slate-900">✨ SWOT 분석으로 강점 극대화</h3>
+                <p class="mt-2 text-slate-600">나의 강점(S), 약점(W), 기회(O), 위협(T)을 객관적으로 분석하고 자소서에 전략적으로 녹여냅니다.</p>
+            </div>
+            <div class="bg-white p-6 rounded-lg shadow-md">
+                <p class="text-sm text-slate-500 mb-4"><strong>프롬프트 팁:</strong> "저의 SWOT 분석 결과를 바탕으로 강점을 어필하고 약점을 보완하는 문구를 작성해주세요."</p>
+                <div class="prompt-block bg-slate-700 mt-4 p-3 rounded-md text-sm text-slate-200 mb-4">
+                    <span class="prompt-label text-amber-300">예시 프롬프트:</span>
+                    <button class="copy-btn absolute top-3 right-3 bg-slate-600 hover:bg-slate-500 text-white text-xs py-0.5 px-2 rounded-md transition-all">Copy</button>
+                    <pre><code class="language-text">프롬프트: 저의 강점은 [뛰어난 데이터 분석 능력], 약점은 [때때로 세부 사항에 몰두하여 큰 그림을 놓치는 경향]입니다.
+[마케터] 직무 분야에서 저에게 기회는 [디지털 마케팅 시장의 지속적인 성장], 위협은 [경쟁 심화 및 빠르게 변화하는 트렌드]라고 생각합니다.
+이러한 SWOT 분석을 바탕으로, 자기소개서에 저의 강점을 효과적으로 어필하고 약점을 보완하는 문구를 300자 이내로 작성해주세요.</code></pre>
+                </div>
+                <div class="prompt-block bg-slate-700 p-3 rounded-md text-sm text-slate-200">
+                    <span class="prompt-label text-amber-300">실제 작성 사례 (AI 답변 예시):</span>
+                    <button class="copy-btn absolute top-3 right-3 bg-slate-600 hover:bg-slate-500 text-white text-sm py-1 px-3 rounded-md transition-all">Copy</button>
+                    <pre><code class="language-text">저의 가장 큰 강점은 방대한 데이터를 통해 숨겨진 인사이트를 발굴하는 능력입니다. 빠르게 성장하는 디지털 마케팅 시장에서 이러한 분석력은 핵심 경쟁력이 될 것입니다. 때로는 세부 사항에 몰두하는 경향이 있으나, 저는 항상 프로젝트 초기 단계에 전체 로드맵과 최종 목표를 명확히 설정하며 큰 그림을 놓치지 않으려 노력합니다. 변화무쌍한 시장 환경 속에서 저의 강점인 데이터 분석 능력과 지속적인 학습 의지를 통해 귀사의 마케팅 목표 달성에 기여하고, 항상 새로운 트렌드를 선도하는 마케터로 성장하겠습니다.</code></pre>
+                </div>
+            </div>
+        </section>
+        
+
+    </main>
+    
+    <footer class="bg-slate-800 text-white mt-16 md:mt-24">
+        <div class="container mx-auto px-6 py-8 text-center">
+            <p class="font-bold text-lg mb-2">AI, 당신의 합격을 돕는 가장 강력한 도구</p>
+            <p class="text-slate-300">생성형 AI와 함께라면, 당신의 자소서는 분명 한 단계 더 도약할 것입니다.</p>
+             <div class="mt-6">
+                <h4 class="text-xl font-bold text-white mb-4">질의응답 (Q&A)</h4>
+                <p class="text-slate-300">궁금한 점이 있다면 자유롭게 질문해 주세요.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            // Tab switching logic for Workflow section
+            const tabsContainer = document.getElementById('tabs-container');
+            const tabPanels = document.getElementById('tab-panels');
+
+            if (tabsContainer) { // Ensure tabs container exists
+                tabsContainer.addEventListener('click', (e) => {
+                    if (e.target.classList.contains('tab-btn')) {
+                        const tabNumber = e.target.dataset.tab;
+
+                        tabsContainer.querySelectorAll('.tab-btn').forEach(btn => {
+                            btn.classList.remove('active');
+                        });
+                        e.target.classList.add('active');
+
+                        tabPanels.querySelectorAll('.tab-panel').forEach(panel => {
+                            panel.classList.add('hidden');
+                        });
+                        document.getElementById(`tab-panel-${tabNumber}`).classList.remove('hidden');
+                    }
+                });
+            }
+
+            // Copy to clipboard logic
+            document.querySelectorAll('.copy-btn').forEach(button => {
+                button.addEventListener('click', () => {
+                    const codeBlock = button.closest('.prompt-block').querySelector('code');
+                    const textToCopy = codeBlock.innerText;
+                    
+                    navigator.clipboard.writeText(textToCopy).then(() => {
+                        const originalText = button.innerText;
+                        button.innerText = 'Copied!';
+                        setTimeout(() => {
+                            button.innerText = originalText;
+                        }, 2000);
+                    }).catch(err => {
+                        console.error('Failed to copy: ', err);
+                    });
+                });
+            });
+
+            // Smooth scroll for nav links
+            document.querySelectorAll('a.nav-link[href^="#"]').forEach(anchor => {
+                anchor.addEventListener('click', function (e) {
+                    e.preventDefault();
+                    document.querySelector(this.getAttribute('href')).scrollIntoView({
+                        behavior: 'smooth'
+                    });
+                });
+            });
+            
+            // Navigation link active state on scroll
+            const sections = document.querySelectorAll('section');
+            const navLinks = document.querySelectorAll('.nav-link');
+
+            window.addEventListener('scroll', () => {
+                let current = '';
+                sections.forEach(section => {
+                    const sectionTop = section.offsetTop;
+                    const sectionHeight = section.offsetHeight;
+                    // Adjust offset for sticky header height
+                    if (pageYOffset >= sectionTop - document.getElementById('header').offsetHeight - 50 &&
+                        pageYOffset < sectionTop + sectionHeight - document.getElementById('header').offsetHeight - 50) { 
+                        current = section.getAttribute('id');
+                    }
+                });
+
+                navLinks.forEach(link => {
+                    link.classList.remove('active');
+                    if (link.getAttribute('href').includes(current)) {
+                        link.classList.add('active');
+                    }
+                });
+            });
+
+            // No Chart.js implementation as the '프로세스 요약' section was removed.
+        });
+    </script>
+
+</body>
+</html>
